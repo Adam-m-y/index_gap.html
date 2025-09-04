@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>خطوة بخطوة مع آدم</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #f0f0f0;
+    }
+    .login-container, .main-container {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container.active {
+      display: flex;
+    }
+    .main-container.active {
+      display: flex;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    input {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    
+  </style>
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول -->
+  <div class="login-container active" id="login">
+    <div class="card">
+      <h2>تسجيل الدخول</h2>
+      <input type="text" id="username" placeholder="اسم المستخدم">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <button onclick="login()">دخول</button>
+    </div>
+  </div>
+
+  <!-- الواجهة الرئيسية -->
+  <div class="main-container" id="main">
+    <div class="sidebar">
+      <button onclick="showPage('home')">🏠 الصفحة الرئيسية</button>
+      <button onclick="showPage('exam')">🔑 الامتحان التجريبي</button>
+      <button onclick="showPage('projects')">⚙️ المشاريع</button>
+    </div>
+    <div class="content" id="content">
+      <!-- الصفحة الرئيسية -->
+      <div id="home" class="page">
+        <h2>أهلاً بك في المنصة 🎉</h2>
+        <p>ابدأ خطوة بخطوة مع آدم 🚀</p>
+        <button onclick="startVideo()">▶️ مشاهدة الفيديو</button>
+        <div id="videoSection" style="display:none;">
+          <video id="introVideo" width="100%" controls>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- الامتحان -->
+      <div id="exam" class="page" style="display:none;">
+        <h2>الامتحان التجريبي</h2>
+        <div id="quiz"></div>
+        <button onclick="submitQuiz()">إنهاء الامتحان</button>
+        <p id="result"></p>
+      </div>
+
+      <!-- المشاريع -->
+      <div id="projects" class="page" style="display:none;">
+        <h2>إضافة مشروع</h2>
+        <input type="text" id="projectTitle" placeholder="عنوان المشروع">
+        <input type="text" id="projectDesc" placeholder="وصف المشروع">
+        <button onclick="addProject()">➕ إضافة</button>
+        <h3>قائمة المشاريع:</h3>
+        <div id="projectList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      document.getElementById('login').classList.remove('active');
+      document.getElementById('main').classList.add('active');
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById(pageId).style.display = 'block';
+    }
+
+    function startVideo() {
+      document.getElementById('videoSection').style.display = 'block';
+    }
+
+    // الامتحان
+    const questions = [
+      {q: "ما هي لغة هيكلة صفحات الويب؟", a: "HTML", options: ["HTML","CSS","Python"]},
+      {q: "ما هي لغة تنسيق صفحات الويب؟", a: "CSS", options: ["C++","CSS","SQL"]},
+      {q: "ما هي لغة برمجة تفاعلية للويب؟", a: "JavaScript", options: ["PHP","JavaScript","Ruby"]}
+    ];
+
+    function loadQuiz() {
+      const quizDiv = document.getElementById('quiz');
+      quizDiv.innerHTML = "";
+      questions.forEach((question, index) => {
+        let qDiv = document.createElement('div');
+        qDiv.innerHTML = `<p>${index+1}. ${question.q}</p>` +
+          question.options.map(opt =>
+            `<label><input type="radio" name="q${index}" value="${opt}"> ${opt}</label>`
+          ).join("<br>");
+        quizDiv.appendChild(qDiv);
+      });
+    }
+    loadQuiz();
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((q, i) => {
+        let answer = document.querySelector(`input[name="q${i}"]:checked`);
+        if (answer && answer.value === q.a) score++;
+      });
+      document.getElementById('result').textContent = `نتيجتك: ${score} / ${questions.length}`;
+    }
+
+    // المشاريع
+    function addProject() {
+      let title = document.getElementById('projectTitle').value;
+      let desc = document.getElementById('projectDesc').value;
+      if (title && desc) {
+        let list = document.getElementById('projectList');
+        let card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `<h4>${title}</h4><p>${desc}</p>`;
+        list.appendChild(card);
+        document.getElementById('projectTitle').value = "";
+        document.getElementById('projectDesc').value = "";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>خطوة بخطوة مع آدم</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#1e293b; --accent:#38bdf8;
+      --muted:#94a3b8; --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Tahoma,Arial,sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--white); min-height:100vh;
+    }
+
+    /* ===== LOGIN ===== */
+    #login-page{
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+    .login-card{
+      width:360px; background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+      border-radius:16px; padding:28px; text-align:center;
+      box-shadow:0 10px 30px rgba(2,6,23,.6); backdrop-filter:blur(6px);
+    }
+    .login-card input{
+      width:100%; padding:12px 14px; margin:8px 0; border-radius:10px;
+      border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.02);
+      color:var(--white); outline:none; font-size:14px;
+    }
+    .btn-primary{
+      padding:12px 16px; border:none; border-radius:10px; cursor:pointer;
+      background:linear-gradient(90deg,var(--accent),#0ea5e9); color:#02203a; font-weight:700;
+      box-shadow:0 6px 18px rgba(3,105,161,.18);
+    }
+
+    /* ===== APP LAYOUT ===== */
+    .hidden{display:none!important}
+    #app{display:none; min-height:100vh; flex-direction:column}
+    header.app-header{
+      padding:14px 18px; background:rgba(2,6,23,.6);
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      border-bottom:1px solid rgba(255,255,255,.03);
+    }
+    .brand-left{display:flex; align-items:center; gap:10px}
+    .logo-circle{
+      width:44px; height:44px; border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#60a5fa);
+      display:flex; align-items:center; justify-content:center; color:#02203a; font-weight:800;
+    }
+    .app-title{font-size:18px}
+    .user-badge{font-size:14px; color:var(--muted)}
+
+    .layout{display:flex; min-height:calc(100vh - 64px)}
+    aside.sidebar{
+      width:72px; background:rgba(255,255,255,.02);
+      display:flex; flex-direction:column; align-items:center; padding:18px 8px; gap:14px;
+      border-right:1px solid rgba(255,255,255,.03);
+    }
+    .icon-btn{
+      width:48px; height:48px; border-radius:10px; border:none; background:transparent;
+      color:var(--white); font-size:20px; cursor:pointer;
+    }
+    .icon-btn:hover{ background:rgba(255,255,255,.05) }
+
+    main.content{
+      flex:1; padding:28px; background:linear-gradient(180deg,rgba(255,255,255,.01),rgba(255,255,255,0));
+      overflow:auto;
+    }
+    .page-section{animation:fadeIn .25s}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+
+    /* ===== KEYS (الأزرار الكبيرة) ===== */
+    .keys-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:16px}
+    .key{
+      width:120px; height:100px; display:flex; flex-direction:column; justify-content:center; align-items:center;
+      font-size:14px; font-weight:bold; cursor:pointer; border:none; color:#02203a;
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9); border-radius:16px; box-shadow:0 4px 6px rgba(0,0,0,.2);
+    }
+    .key-circle{border-radius:50%}
+    .key-hex{clip-path:polygon(25% 6%,75% 6%,100% 50%,75% 94%,25% 94%,0% 50%)}
+    .key-star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+    .key-capsule{border-radius:50px; width:160px}
+
+    /* ===== EXAM ===== */
+    .exam-choices{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .choice{
+      padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+      background:linear-gradient(90deg,#0ea5e9,#38bdf8); color:#02203a; font-weight:700;
+    }
+
+    /* ===== PROJECTS ===== */
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .row input{flex:1; min-width:220px}
+    .project-card{
+      background:#f9f9f9; color:#111; border:1px solid #ddd;
+      padding:12px 14px; margin:10px 0; border-radius:10px;
+    }
+
+    footer.app-footer{
+      padding:12px 18px; text-align:center; color:var(--muted); font-size:13px;
+      border-top:1px solid rgba(255,255,255,.02);
+    }
+
+    @media (max-width:800px){
+      aside.sidebar{flex-direction:row; width:100%; justify-content:center; border-right:none; border-bottom:1px solid rgba(255,255,255,.03)}
+      .layout{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOGIN ===== -->
+  <div id="login-page" role="region" aria-label="تسجيل الدخول">
+    <div class="login-card" role="form" aria-label="نموذج الدخول">
+      <div class="brand" style="color:var(--accent);font-weight:700;margin-bottom:6px">خطوة بخطوة مع آدم</div>
+      <div class="subtitle" style="color:var(--muted);margin-bottom:18px;font-size:14px">سجل دخولك عشان تبدأ المشاهدة والامتحانات</div>
+      <input id="displayName" type="text" placeholder="الاسم (هيظهر فوق)">
+      <input id="email" type="email" placeholder="البريد الإلكتروني">
+      <input id="password" type="password" placeholder="كلمة المرور">
+      <button class="btn-primary" onclick="handleLogin()">تسجيل الدخول</button>
+      <p style="margin-top:12px;color:var(--muted);font-size:13px">ملاحظة: التسجيل محلي فقط (LocalStorage)</p>
+    </div>
+  </div>
+
+  <!-- ===== APP ===== -->
+  <div id="app" class="hidden" role="application">
+    <header class="app-header">
+      <div class="brand-left">
+        <div class="logo-circle">A</div>
+        <div>
+          <div class="app-title">خطوة بخطوة مع آدم</div>
+          <div class="user-badge" id="welcomeText">أهلاً</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="handleLogout()">تسجيل الخروج</button>
+    </header>
+
+    <div class="layout">
+      <!-- Sidebar (الأيقونات) -->
+      <aside class="sidebar" aria-label="التنقل الجانبي">
+        <button class="icon-btn" data-section="home" title="الرئيسية">🏠</button>
+        <!-- طلبك: الترس يفتح المشاريع -->
+        <button class="icon-btn" data-section="projects" title="المشاريع (إضافة مشروع)">⚙</button>
+        <button class="icon-btn" data-section="exam" title="الامتحان">🔑</button>
+      </aside>
+
+      <!-- Content -->
+      <main class="content">
+        <!-- Keys (الأزرار الكبيرة) -->
+        <section style="text-align:center">
+          <div class="keys-grid">
+            <button class="key key-circle" data-section="home">🏠<br>الرئيسية</button>
+            <button class="key key-rounded" data-section="lesson">🎬<br>ابدأ الدرس</button>
+            <button class="key key-hex" data-section="exam">📝<br>امتحان</button>
+            <button class="key key-star" data-section="projects">📁<br>مشاريعي</button>
+            <button class="key key-capsule" data-section="projects">⚙<br>الإعدادات</button>
+          </div>
+        </section>
+
+        <!-- Sections -->
+        <section id="home" class="page-section" aria-label="الصفحة الرئيسية">
+          <h2>الصفحة الرئيسية</h2>
+          <p>دي الصفحة اللي هيشوفها المستخدم أول ما يدخل.</p>
+        </section>
+
+        <section id="lesson" class="page-section hidden" aria-label="الدرس">
+          <h2>🎬 الدرس الأول</h2>
+          <video width="480" controls>
+            <source src="1_0_0 adam.mp4" type="video/mp4">
+            متصفحك لا يدعم الفيديو
+          </video>
+        </section>
+
+        <section id="exam" class="page-section hidden" aria-label="الامتحان">
+          <h2>📝 الامتحان التجريبي</h2>
+          <div id="quiz"></div>
+          <button class="btn-primary" onclick="submitQuiz()">إنهاء الامتحان</button>
+          <p id="result" aria-live="polite"></p>
+        </section>
+
+        <section id="projects" class="page-section hidden" aria-label="المشاريع">
+          <h2>📁 إضافة مشروع</h2>
+          <div class="row" style="margin-bottom:10px">
+            <input type="text" id="projectTitle" placeholder="عنوان المشروع">
+            <input type="text" id="projectDesc" placeholder="وصف المشروع">
+            <button class="btn-primary" onclick="addProject()">➕ إضافة</button>
+          </div>
+          <h3 style="margin-top:10px">قائمة المشاريع:</h3>
+          <div id="projectList" aria-live="polite"></div>
+        </section>
+
+        <section id="account" class="page-section hidden" aria-label="الحساب">
+          <h2>الحساب</h2>
+          <p>تفاصيل المستخدم وتسجيل الدخول.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="app-footer">نسخة تجريبية — عدّل الفيديوهات والأسئلة كما تحب</footer>
+  </div>
+
+  <script>
+    /* ========= بيانات الامتحان ========= */
+    const questions = [
+      { q: "ما هي لغة هيكلة صفحات الويب؟", a: "HTML", options: ["HTML","CSS","Python"] },
+      { q: "ما هي لغة تنسيق صفحات الويب؟", a: "CSS", options: ["C++","CSS","SQL"] },
+      { q: "ما هي لغة برمجة تفاعلية للويب؟", a: "JavaScript", options: ["PHP","JavaScript","Ruby"] }
+    ];
+
+    /* ========= Login / Logout ========= */
+    function handleLogin(){
+      const name = document.getElementById("displayName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      if(!name || !email || !pass){ alert("من فضلك املأ جميع الحقول"); return; }
+      localStorage.setItem("userName", name);
+      localStorage.setItem("loggedIn", "1");
+      showApp();
+    }
+    function showApp(){
+      document.getElementById("welcomeText").textContent =
+        "أهلاً " + (localStorage.getItem("userName") || "أنت") + " 👋";
+      document.getElementById("login-page").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      loadQuiz();
+      showSection("home");
+    }
+    function handleLogout(){
+      localStorage.removeItem("loggedIn");
+      document.getElementById("app").classList.add("hidden");
+      document.getElementById("login-page").classList.remove("hidden");
+    }
+    window.addEventListener("load", ()=>{ if(localStorage.getItem("loggedIn")) showApp(); });
+
+    /* ========= Navigation ========= */
+    function showSection(id){
+      document.querySelectorAll('.page-section').forEach(s=>s.classList.add('hidden'));
+      const target = document.getElementById(id);
+      if(target){ target.classList.remove('hidden'); window.scrollTo(0,0); }
+    }
+
+    // أي زر عليه data-section يفتح القسم المناسب (يشمل الأيقونات والمفاتيح)
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-section]');
+      if(btn){
+        const section = btn.getAttribute('data-section');
+        showSection(section);
+      }
+    });
+
+    /* ========= Quiz ========= */
+    function loadQuiz(){
+      const quizDiv = document.getElementById('quiz');
+      if(!quizDiv) return;
+      quizDiv.innerHTML = "";
+      questions.forEach((question, index) => {
+        const qWrap = document.createElement('div');
+        qWrap.style.marginBottom = "10px";
+        qWrap.innerHTML = <p style="margin:0 0 6px 0">${index+1}. ${question.q}</p> +
+          question.options.map(opt =>
+            `<label style="display:block;margin-bottom:4px">
+              <input type="radio" name="q${index}" value="${opt}"> ${opt}
+            </label>`
+          ).join("");
+        quizDiv.appendChild(qWrap);
+      });
+    }
+
+    function submitQuiz(){
+      let score = 0;
+      questions.forEach((q, i) => {
+        const answer = document.querySelector(input[name="q${i}"]:checked);
+        if (answer && answer.value === q.a) score++;
+      });
+      const result = document.getElementById('result');
+      if(result) result.textContent = نتيجتك: ${score} / ${questions.length};
+    }
+
+    /* ========= Projects ========= */
+    function addProject(){
+      const title = document.getElementById('projectTitle').value.trim();
+      const desc  = document.getElementById('projectDesc').value.trim();
+      if(!title || !desc){ alert("اكتب عنوان ووصف للمشروع"); return; }
+      const list = document.getElementById('projectList');
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      card.innerHTML = <h4 style="margin:0 0 6px 0">${title}</h4><p style="margin:0">${desc}</p>;
+      list.prepend(card);
+      document.getElementById('projectTitle').value = "";
+      document.getElementById('projectDesc').value = "";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صفحة عن البرمجة</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      display: grid;
+      grid-template-areas:
+        "header header header"
+        "main main sidebar"
+        "footer footer footer";
+      grid-template-columns: 200px 1fr 2fr;
+      grid-template-rows: 80px 1fr 60px;
+      min-height: 100vh;
+      gap: 10px;
+    }
+
+    header {
+      grid-area: header;
+      background: #3f51b5;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    main {
+      grid-area: main;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 10px;
+      background: #f5f5f5;
+      align-content: start;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    aside {
+      grid-area: sidebar;
+      background: #e3f2fd;
+      padding: 15px;
+    }
+
+    aside h3 {
+      margin-top: 0;
+    }
+
+    aside ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    aside ul li {
+      margin: 10px 0;
+    }
+
+    aside ul li a {
+      text-decoration: none;
+      color: #1565c0;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #424242;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ⭐ Responsive */
+    @media (max-width: 768px) {
+      body {
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "footer";
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px 1fr auto 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    موقع عن البرمجة
+  </header>
+
+  <main>
+    <div class="card">
+      <h3>HTML</h3>
+      <p>لغة بناء هيكل صفحات الويب.</p>
+    </div>
+    <div class="card">
+      <h3>CSS</h3>
+      <p>لغة تنسيق وتصميم صفحات الويب.</p>
+    </div>
+    <div class="card">
+      <h3>JavaScript</h3>
+      <p>لغة برمجة تضيف التفاعل للصفحات.</p>
+    </div>
+  </main>
+
+  <aside>
+    <h3>مصادر مفيدة</h3>
+    <ul>
+      <li><a href="https://developer.mozilla.org" target="_blank">MDN Docs</a></li>
+      <li><a href="https://www.w3schools.com" target="_blank">W3Schools</a></li>
+      <li><a href="https://www.freecodecamp.org" target="_blank">FreeCodeCamp</a></li>
+    </ul>
+  </aside>
+
+  <footer>
+    © 2025 جميع الحقوق محفوظة
+  </footer>
+</body>
+</html>

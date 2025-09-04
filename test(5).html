@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>خطوة بخطوة مع آدم</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+    }
+    header {
+      background: #b4b4b4;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .hidden { display: none; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      justify-content: center;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: #fff;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover { background: #9c9c9c; }
+    .project-img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .project-actions button {
+      background: #f44336;
+      margin-left: 5px;
+    }
+    .project-actions button.edit {
+      background: #2196F3;
+    }
+    .question {
+      margin-bottom: 15px;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .correct { color: rgb(121, 121, 121); }
+    .wrong { color: red; }
+    #logoutBtn {
+      background: #ff9800;
+      float: left;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    خطوة بخطوة مع آدم
+    <button id="logoutBtn" class="hidden">تسجيل الخروج</button>
+  </header>
+
+  <div class="container">
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="card">
+      <h2>تسجيل الدخول</h2>
+      <input type="text" id="username" placeholder="اسم المستخدم">
+      <input type="password" id="password" placeholder="كلمة المرور">
+      <button onclick="login()">دخول</button>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="hidden">
+      <div class="card">
+        <h2>أهلا بك 👋</h2>
+        <button onclick="showSection('videoSection')">📺 مشاهدة الفيديو</button>
+        <button onclick="showSection('projectsSection')">📂 المشاريع</button>
+        <button onclick="showSection('examSection')">📝 الامتحان النهائي</button>
+      </div>
+
+      <!-- قسم الفيديو -->
+      <div id="videoSection" class="card hidden">
+        <h3>شاهد الفيديو</h3>
+        <video width="100%" controls>
+          <source src="./1_0_0 adam.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        <video width="100%" controls>
+          <source src="./2_0_0 adam.mp4" type="video/mp4">
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+
+      <!-- قسم المشاريع -->
+      <div id="projectsSection" class="card hidden">
+        <h3>إضافة مشروع جديد</h3>
+        <input type="text" id="projectTitle" placeholder="اسم المشروع">
+        <textarea id="projectDesc" placeholder="وصف المشروع"></textarea>
+        <input type="text" id="projectImg" placeholder="رابط صورة المشروع">
+        <button onclick="addProject()">➕ إضافة</button>
+
+        <h3>مشاريعي</h3>
+        <div id="projectsList"></div>
+      </div>
+
+      <!-- قسم الامتحان -->
+      <div id="examSection" class="card hidden">
+        <h3>📝 الامتحان النهائي في HTML</h3>
+        <form id="examForm">
+          <div class="question">
+            <p>1- ما هو وسم العنوان الأكبر في HTML؟</p>
+            <input type="radio" name="q1" value="h1"> h1<br>
+            <input type="radio" name="q1" value="p"> p<br>
+            <input type="radio" name="q1" value="title"> title
+          </div>
+          <div class="question">
+            <p>2- ما هو الوسم المستخدم لإضافة رابط؟</p>
+            <input type="radio" name="q2" value="a"> a<br>
+            <input type="radio" name="q2" value="link"> link<br>
+            <input type="radio" name="q2" value="href"> href
+          </div>
+          <div class="question">
+            <p>3- ما هو الوسم المستخدم لإضافة صورة؟</p>
+            <input type="radio" name="q3" value="img"> img<br>
+            <input type="radio" name="q3" value="src"> src<br>
+            <input type="radio" name="q3" value="picture"> picture
+          </div>
+          <button type="button" onclick="submitExam()">إنهاء الامتحان</button>
+        </form>
+        <div id="examResult" class="result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // تسجيل الدخول
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      if(user && pass) {
+        localStorage.setItem("loggedIn", "true");
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("mainPage").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+      } else {
+        alert("من فضلك أدخل البيانات كاملة");
+      }
+    }
+    // تحقق عند تحميل الصفحة
+    window.onload = function() {
+      if(localStorage.getItem("loggedIn") === "true") {
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("mainPage").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        loadProjects();
+      }
+    };
+    // تسجيل الخروج
+    document.getElementById("logoutBtn").onclick = function() {
+      localStorage.removeItem("loggedIn");
+      document.getElementById("mainPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+    };
+
+    // عرض الأقسام
+    function showSection(id) {
+      document.querySelectorAll("#mainPage .card").forEach(c => {
+        if(c.id && c.id !== id) c.classList.add("hidden");
+      });
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    // المشاريع
+    let editIndex = -1;
+    function addProject() {
+      let title = document.getElementById("projectTitle").value;
+      let desc = document.getElementById("projectDesc").value;
+      let img = document.getElementById("projectImg").value;
+
+      if(title && desc) {
+        let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+        if(editIndex === -1) {
+          projects.push({title, desc, img});
+        } else {
+          projects[editIndex] = {title, desc, img};
+          editIndex = -1;
+        }
+        localStorage.setItem("projects", JSON.stringify(projects));
+        document.getElementById("projectTitle").value = "";
+        document.getElementById("projectDesc").value = "";
+        document.getElementById("projectImg").value = "";
+        loadProjects();
+      } else {
+        alert("أدخل اسم ووصف المشروع على الأقل");
+      }
+    }
+    function loadProjects() {
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+      let container = document.getElementById("projectsList");
+      container.innerHTML = "";
+      projects.forEach((p, i) => {
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <h4>${p.title}</h4>
+          <p>${p.desc}</p>
+          ${p.img ? `<img src="${p.img}" class="project-img">` : ""}
+          <div class="project-actions">
+            <button class="edit" onclick="editProject(${i})">تعديل</button>
+            <button onclick="deleteProject(${i})">❌ حذف</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+    function deleteProject(i) {
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+      projects.splice(i,1);
+      localStorage.setItem("projects", JSON.stringify(projects));
+      loadProjects();
+    }
+    function editProject(i) {
+      let projects = JSON.parse(localStorage.getItem("projects") || "[]");
+      let p = projects[i];
+      document.getElementById("projectTitle").value = p.title;
+      document.getElementById("projectDesc").value = p.desc;
+      document.getElementById("projectImg").value = p.img;
+      editIndex = i;
+    }
+
+    // الامتحان
+    function submitExam() {
+      let answers = {q1:"h1", q2:"a", q3:"img"};
+      let form = document.getElementById("examForm");
+      let score = 0;
+      let total = Object.keys(answers).length;
+      let resultText = "";
+      for(let q in answers) {
+        let val = form[q].value;
+        if(val === answers[q]) {
+          score++;
+          resultText += `<p class="correct">✔ السؤال ${q.replace("q","")} صحيح</p>`;
+        } else {
+          resultText += `<p class="wrong">❌ السؤال ${q.replace("q","")} خطأ - الصحيح: ${answers[q]}</p>`;
+        }
+      }
+      resultText += `<p>النتيجة: ${score} من ${total}</p>`;
+      document.getElementById("examResult").innerHTML = resultText;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>خطوة بخطوة مع آدم</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #000; /* خلفية سوداء */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .login, .main {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      text-align: center;
+      width: 400px;
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #4facfe;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #00f2fe;
+      font-size: 20px;
+      font-weight: normal;
+      opacity: 0; /* هيبدأ مخفي */
+      animation: fadeIn 2s ease forwards, glow 2s infinite alternate;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #00f2fe, 0 0 10px #00f2fe; }
+      to { text-shadow: 0 0 20px #00f2fe, 0 0 30px #4facfe; }
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #4facfe;
+      border: none;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00c6ff;
+    }
+
+    .main {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 600px;
+    }
+
+    video {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- صفحة تسجيل الدخول -->
+  <div class="login" id="loginPage">
+    <h1>خطوة بخطوة مع آدم</h1>
+    <h2>تعلم البرمجة بسهولة</h2>
+    <input type="text" placeholder="اسم المستخدم">
+    <input type="password" placeholder="كلمة السر">
+    <button onclick="login()">تسجيل الدخول</button>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <div class="main" id="mainPage">
+    <h1>أهلا بك في خطوة بخطوة مع آدم</h1>
+    <h2>ابدأ رحلتك الآن 🚀</h2>
+    <button onclick="startVideos()">ابدأ المشاهدة 🎬</button>
+    <video id="videoPlayer" controls></video>
+  </div>
+
+  <script>
+    function login() {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("mainPage").style.display = "flex";
+    }
+
+    const videos = [
+      "1_0_0 adam.mp4", "2_0_0 adam.mp4", "video3.mp4", "video4.mp4", "video5.mp4",
+      "video6.mp4", "video7.mp4", "video8.mp4", "video9.mp4", "video10.mp4",
+      "video11.mp4", "video12.mp4", "video13.mp4", "video14.mp4", "video15.mp4"
+    ];
+
+    let current = 0;
+    const player = document.getElementById("videoPlayer");
+
+    function startVideos() {
+      player.style.display = "block";
+      player.src = videos[current];
+      player.play();
+
+      player.onended = () => {
+        current++;
+        if (current < videos.length) {
+          player.src = videos[current];
+          player.play();
+        } else {
+          alert("تم مشاهدة جميع الفيديوهات ✅");
+        }
+      };
+    }
+  </script>
+  
+
+</body>
+</html>
